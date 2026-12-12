@@ -1,0 +1,11 @@
+node_modules
+dist
+.env
+.env.local
+*.log
+.vercel
+
+# Original source files (copies live in public/)
+/photonawal.jpeg
+/CV_NAWAL_EL-AARAJ_PFE_2027.pdf
+*.tsbuildinfo
