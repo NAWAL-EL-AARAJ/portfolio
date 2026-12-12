@@ -23,7 +23,7 @@ export function Experience() {
               </span>
               <Reveal delay={i * 0.05}>
                 <article className="card p-6 sm:p-8">
-                  <div className="flex items-start gap-4">
+                  <div className="flex flex-col items-start gap-4 sm:flex-row">
                     <OrgLogo src={job.logo} fallback={job.initials ?? job.company.slice(0, 3)} />
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">

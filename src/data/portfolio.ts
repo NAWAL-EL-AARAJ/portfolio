@@ -110,7 +110,8 @@ export const about = {
 export const experience: Experience[] = [
   {
     company: 'OCP Group',
-    initials: 'OCP', // TODO: add public/logos/ocp.webp and set logo: '/logos/ocp.webp'
+    logo: '/logos/ocp.webp',
+    initials: 'OCP',
     location: 'Benguerir, Morocco',
     period: 'Jul 2026 – Sep 2026',
     role: 'Data Science & Software Development Intern — AI Predictive Maintenance',
