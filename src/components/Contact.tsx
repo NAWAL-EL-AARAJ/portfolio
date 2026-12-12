@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { ArrowUpRight, Check, Copy, Loader2, Mail, Send } from 'lucide-react'
 import { profile } from '../data/portfolio'
+import { useLang } from '../i18n'
 import { CredlyIcon, GithubIcon, LinkedinIcon } from './BrandIcons'
 import { ExternalLink } from './ExternalLink'
 import { Reveal } from './Reveal'
@@ -11,6 +12,7 @@ const FORMSPREE_ID = (import.meta.env.VITE_FORMSPREE_ID as string | undefined)?.
 type Status = 'idle' | 'sending' | 'sent' | 'error'
 
 function CopyEmail() {
+  const { t } = useLang()
   const [copied, setCopied] = useState(false)
   const copy = async () => {
     try {
@@ -22,16 +24,17 @@ function CopyEmail() {
     }
   }
   return (
-    <button type="button" onClick={copy} className="icon-btn" aria-label={copied ? 'Email address copied' : 'Copy email address'} title="Copy email">
+    <button type="button" onClick={copy} className="icon-btn" aria-label={copied ? t.contact.copied : t.contact.copy} title={t.contact.copy}>
       {copied ? <Check size={16} aria-hidden="true" className="text-emerald-600" /> : <Copy size={16} aria-hidden="true" />}
       <span className="sr-only" aria-live="polite">
-        {copied ? 'Copied to clipboard' : ''}
+        {copied ? t.contact.copiedSr : ''}
       </span>
     </button>
   )
 }
 
 export function Contact() {
+  const { t } = useLang()
   const [status, setStatus] = useState<Status>('idle')
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -40,7 +43,7 @@ export function Contact() {
     const data = new FormData(form)
 
     if (!FORMSPREE_ID) {
-      const subject = encodeURIComponent(`Portfolio contact from ${data.get('name')}`)
+      const subject = encodeURIComponent(t.contact.subject(String(data.get('name'))))
       const body = encodeURIComponent(`${data.get('message')}\n\n— ${data.get('name')} (${data.get('email')})`)
       window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
       return
@@ -64,7 +67,7 @@ export function Contact() {
   const channels = [
     { label: 'LinkedIn', value: 'nawal-el-aaraj', href: profile.links.linkedin, icon: <LinkedinIcon size={18} /> },
     { label: 'GitHub', value: 'NAWAL-EL-AARAJ', href: profile.links.github, icon: <GithubIcon size={18} /> },
-    { label: 'Credly', value: 'Badges & certifications', href: profile.links.credly, icon: <CredlyIcon size={18} /> },
+    { label: 'Credly', value: t.contact.credlyValue, href: profile.links.credly, icon: <CredlyIcon size={18} /> },
   ]
 
   return (
@@ -72,9 +75,9 @@ export function Contact() {
       <div className="container-page">
         <SectionHeading
           id="contact"
-          eyebrow="Contact"
-          title="Let’s talk about your internship"
-          description="I am available for a 6-month PFE internship from February 2027. The fastest way to reach me is by email."
+          eyebrow={t.contact.eyebrow}
+          title={t.contact.title}
+          description={t.contact.description}
         />
 
         <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-12">
@@ -84,7 +87,7 @@ export function Contact() {
                 <Mail size={20} />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-sm text-neutral-600 dark:text-neutral-400">Email</p>
+                <p className="text-sm text-neutral-600 dark:text-neutral-400">{t.contact.email}</p>
                 <a href={`mailto:${profile.email}`} className="block truncate font-semibold text-neutral-900 hover:text-accent-700 dark:text-white dark:hover:text-accent-400">
                   {profile.email}
                 </a>
@@ -97,7 +100,7 @@ export function Contact() {
                 key={c.label}
                 href={c.href}
                 className="card group flex items-center gap-4 p-5 transition-shadow hover:shadow-lift"
-                aria-label={`${c.label}: ${c.value} (opens in a new tab)`}
+                aria-label={`${c.label}: ${c.value} ${t.common.newTab}`}
               >
                 <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">
                   {c.icon}
@@ -116,22 +119,22 @@ export function Contact() {
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-neutral-800 dark:text-neutral-200">
-                    Name
+                    {t.contact.name}
                   </label>
-                  <input id="name" name="name" type="text" required autoComplete="name" className="input" placeholder="Your name" />
+                  <input id="name" name="name" type="text" required autoComplete="name" className="input" placeholder={t.contact.namePh} />
                 </div>
                 <div>
                   <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-neutral-800 dark:text-neutral-200">
-                    Email
+                    {t.contact.email}
                   </label>
-                  <input id="email" name="email" type="email" required autoComplete="email" className="input" placeholder="you@company.com" />
+                  <input id="email" name="email" type="email" required autoComplete="email" className="input" placeholder={t.contact.emailPh} />
                 </div>
               </div>
               <div>
                 <label htmlFor="message" className="mb-1.5 block text-sm font-medium text-neutral-800 dark:text-neutral-200">
-                  Message
+                  {t.contact.message}
                 </label>
-                <textarea id="message" name="message" required rows={5} className="input resize-y" placeholder="Tell me about the role or project…" />
+                <textarea id="message" name="message" required rows={5} className="input resize-y" placeholder={t.contact.messagePh} />
               </div>
               {/* honeypot for Formspree spam filtering */}
               <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
@@ -139,20 +142,20 @@ export function Contact() {
               <div className="flex flex-wrap items-center gap-4">
                 <button type="submit" className="btn-primary" disabled={status === 'sending'}>
                   {status === 'sending' ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : <Send size={16} aria-hidden="true" />}
-                  {status === 'sending' ? 'Sending…' : 'Send message'}
+                  {status === 'sending' ? t.contact.sending : t.contact.send}
                 </button>
                 <p role="status" className="text-sm">
-                  {status === 'sent' && <span className="text-emerald-700 dark:text-emerald-400">Thanks! Your message has been sent.</span>}
+                  {status === 'sent' && <span className="text-emerald-700 dark:text-emerald-400">{t.contact.sent}</span>}
                   {status === 'error' && (
                     <span className="text-red-700 dark:text-red-400">
-                      Something went wrong. Please email me at{' '}
+                      {t.contact.errorBefore}{' '}
                       <a className="underline" href={`mailto:${profile.email}`}>
                         {profile.email}
                       </a>
                       .
                     </span>
                   )}
-                  {status === 'idle' && !FORMSPREE_ID && <span className="text-neutral-600 dark:text-neutral-400">Opens your email app.</span>}
+                  {status === 'idle' && !FORMSPREE_ID && <span className="text-neutral-600 dark:text-neutral-400">{t.contact.mailtoHint}</span>}
                 </p>
               </div>
             </form>

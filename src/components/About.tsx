@@ -1,12 +1,14 @@
-import { about } from '../data/portfolio'
+import { useLang } from '../i18n'
 import { Reveal } from './Reveal'
 import { SectionHeading } from './SectionHeading'
 
 export function About() {
+  const { c, t } = useLang()
+  const about = c.about
   return (
     <section id="about" aria-labelledby="about-title" className="section border-t border-neutral-100 dark:border-neutral-900">
       <div className="container-page">
-        <SectionHeading id="about" eyebrow="About" title="Data, AI and the software around them" />
+        <SectionHeading id="about" eyebrow={t.about.eyebrow} title={t.about.title} />
         <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
           <Reveal className="space-y-5 text-lg leading-relaxed text-neutral-600 dark:text-neutral-400">
             {about.paragraphs.map((p) => (

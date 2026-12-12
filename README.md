@@ -19,6 +19,11 @@ npm run preview    # serve the production build on http://localhost:4173
 
 All text lives in **`src/data/portfolio.ts`**: profile, links, about, experience, education, projects, skills, certifications, languages and navigation. Components only render it, so you never need to touch them for content changes.
 
+The site is bilingual (EN / FR switch in the navbar, remembered per visitor; the default follows the browser language):
+
+- **`src/data/portfolio.fr.ts`**: French version of the content. It reuses links, dates and tags from `portfolio.ts` and only overrides text, so when you add a project, add its French text here too (TypeScript will flag anything missing).
+- **`src/data/ui.ts`**: button, heading and accessibility labels in both languages.
+
 Common edits:
 
 | What | Where in `portfolio.ts` |

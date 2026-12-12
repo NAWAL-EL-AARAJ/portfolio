@@ -1,13 +1,15 @@
 import { Briefcase, GraduationCap } from 'lucide-react'
-import { education, experience } from '../data/portfolio'
+import { useLang } from '../i18n'
 import { Reveal } from './Reveal'
 import { SectionHeading } from './SectionHeading'
 
 export function Experience() {
+  const { c, t } = useLang()
+  const { experience, education } = c
   return (
     <section id="experience" aria-labelledby="experience-title" className="section bg-neutral-50/70 dark:bg-neutral-900/40">
       <div className="container-page">
-        <SectionHeading id="experience" eyebrow="Experience" title="Internships" />
+        <SectionHeading id="experience" eyebrow={t.experience.eyebrow} title={t.experience.title} />
 
         <ol className="relative space-y-8 border-l-2 border-neutral-200 pl-6 sm:pl-10 dark:border-neutral-800">
           {experience.map((job, i) => (
@@ -35,7 +37,7 @@ export function Experience() {
                       </li>
                     ))}
                   </ul>
-                  <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies">
+                  <ul className="mt-5 flex flex-wrap gap-2" aria-label={t.common.technologies}>
                     {job.tags.map((t) => (
                       <li key={t} className="tag">{t}</li>
                     ))}
@@ -50,7 +52,7 @@ export function Experience() {
           <Reveal>
             <h3 className="mb-6 flex items-center gap-2.5 text-2xl font-bold">
               <GraduationCap size={24} aria-hidden="true" className="text-accent-700 dark:text-accent-400" />
-              Education
+              {t.experience.education}
             </h3>
           </Reveal>
           <ol className="grid gap-4 md:grid-cols-3">

@@ -1,11 +1,12 @@
 import { ArrowRight, Download, Mail, MapPin } from 'lucide-react'
-import { useState } from 'react'
-import { cvs, profile } from '../data/portfolio'
-import { CvLanguageSwitch } from './CvLanguageSwitch'
+import { profile } from '../data/portfolio'
+import { useLang } from '../i18n'
+import { CvLanguageSwitch, useCvForLang } from './CvLanguageSwitch'
 import { CredlyIcon, GithubIcon, LinkedinIcon } from './BrandIcons'
 import { ExternalLink } from './ExternalLink'
 
 export function SocialLinks({ size = 18 }: { size?: number }) {
+  const { t } = useLang()
   const items = [
     { href: profile.links.github, label: 'GitHub', icon: <GithubIcon size={size} /> },
     { href: profile.links.linkedin, label: 'LinkedIn', icon: <LinkedinIcon size={size} /> },
@@ -15,13 +16,13 @@ export function SocialLinks({ size = 18 }: { size?: number }) {
     <ul className="flex items-center gap-2">
       {items.map((i) => (
         <li key={i.label}>
-          <ExternalLink href={i.href} className="icon-btn" aria-label={`${i.label} (opens in a new tab)`} title={i.label}>
+          <ExternalLink href={i.href} className="icon-btn" aria-label={`${i.label} ${t.common.newTab}`} title={i.label}>
             {i.icon}
           </ExternalLink>
         </li>
       ))}
       <li>
-        <a href={`mailto:${profile.email}`} className="icon-btn" aria-label={`Email ${profile.email}`} title="Email">
+        <a href={`mailto:${profile.email}`} className="icon-btn" aria-label={`${t.hero.email} ${profile.email}`} title={t.hero.email}>
           <Mail size={size} aria-hidden="true" />
         </a>
       </li>
@@ -30,9 +31,10 @@ export function SocialLinks({ size = 18 }: { size?: number }) {
 }
 
 export function Hero() {
-  const [cv, setCv] = useState<(typeof cvs)[number]>(cvs[0])
+  const { c, t } = useLang()
+  const [cv, setCv] = useCvForLang()
   return (
-    <section id="top" aria-label="Introduction" className="relative overflow-hidden">
+    <section id="top" aria-label={t.hero.introduction} className="relative overflow-hidden">
       {/* very soft accent wash */}
       <div
         aria-hidden="true"
@@ -45,31 +47,31 @@ export function Hero() {
               <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60 motion-safe:animate-ping" />
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
             </span>
-            {profile.availability}
+            {c.profile.availability}
           </p>
 
           <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">{profile.name}</h1>
-          <p className="mt-3 font-display text-lg font-semibold text-accent-700 sm:text-xl dark:text-accent-400">{profile.title}</p>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-neutral-600 dark:text-neutral-400">{profile.tagline}</p>
+          <p className="mt-3 font-display text-lg font-semibold text-accent-700 sm:text-xl dark:text-accent-400">{c.profile.title}</p>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-neutral-600 dark:text-neutral-400">{c.profile.tagline}</p>
 
           <p className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-neutral-600 dark:text-neutral-400">
             <MapPin size={16} aria-hidden="true" className="text-neutral-500" />
-            <span>{profile.location}</span>
+            <span>{c.profile.location}</span>
             <span aria-hidden="true">·</span>
-            <span>{profile.mobility}</span>
+            <span>{c.profile.mobility}</span>
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2">
               <a href={cv.url} download={cv.fileName} className="btn-primary">
                 <Download size={16} aria-hidden="true" />
-                Download CV
+                {t.hero.downloadCv}
                 <span className="sr-only"> ({cv.label})</span>
               </a>
               <CvLanguageSwitch value={cv} onChange={setCv} />
             </div>
             <a href="#projects" className="btn-secondary">
-              View Projects
+              {t.hero.viewProjects}
               <ArrowRight size={16} aria-hidden="true" />
             </a>
           </div>
@@ -86,7 +88,7 @@ export function Hero() {
                 <source srcSet={profile.photo} type="image/webp" />
                 <img
                   src={profile.photoFallback}
-                  alt={profile.photoAlt}
+                  alt={c.profile.photoAlt}
                   width={640}
                   height={640}
                   fetchPriority="high"

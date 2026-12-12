@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, m } from 'framer-motion'
 import { ArrowUpRight, ExternalLink as ExternalIcon, Lock, Maximize2, Radio, Trophy, X } from 'lucide-react'
-import { profile, projectFilters, projects, type Project } from '../data/portfolio'
+import { profile, projectFilters, type Project } from '../data/portfolio'
+import { useLang } from '../i18n'
 import { GithubIcon } from './BrandIcons'
 import { ExternalLink } from './ExternalLink'
 import { Reveal } from './Reveal'
@@ -10,6 +11,7 @@ import { SectionHeading } from './SectionHeading'
 type Filter = (typeof projectFilters)[number]
 
 function ProjectBadge({ badge }: { badge: NonNullable<Project['badge']> }) {
+  const { t } = useLang()
   const live = badge === 'Live in production'
   return (
     <span
@@ -20,25 +22,26 @@ function ProjectBadge({ badge }: { badge: NonNullable<Project['badge']> }) {
       }`}
     >
       {live ? <Radio size={12} aria-hidden="true" /> : <Trophy size={12} aria-hidden="true" />}
-      {badge}
+      {t.projects.badges[badge]}
     </span>
   )
 }
 
 function ProjectLinks({ project, compact = false }: { project: Project; compact?: boolean }) {
+  const { t } = useLang()
   const size = compact ? 15 : 16
   return (
     <div className="flex flex-wrap items-center gap-2">
       {project.codeUrl && (
-        <ExternalLink href={project.codeUrl} className="btn-secondary px-3 py-2" aria-label={`Code for ${project.title} on GitHub (opens in a new tab)`}>
+        <ExternalLink href={project.codeUrl} className="btn-secondary px-3 py-2" aria-label={t.projects.codeAria(project.title)}>
           <GithubIcon size={size} />
-          Code
+          {t.projects.code}
         </ExternalLink>
       )}
       {project.liveUrl && (
-        <ExternalLink href={project.liveUrl} className="btn-primary px-3 py-2" aria-label={`Live site for ${project.title} (opens in a new tab)`}>
+        <ExternalLink href={project.liveUrl} className="btn-primary px-3 py-2" aria-label={t.projects.liveAria(project.title)}>
           <ExternalIcon size={size} aria-hidden="true" />
-          Live
+          {t.projects.live}
         </ExternalLink>
       )}
       {!project.codeUrl && project.noLinkNote && (
@@ -52,6 +55,7 @@ function ProjectLinks({ project, compact = false }: { project: Project; compact?
 }
 
 function ProjectModal({ project, onClose }: { project: Project | null; onClose: () => void }) {
+  const { t } = useLang()
   const ref = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
@@ -93,7 +97,7 @@ function ProjectModal({ project, onClose }: { project: Project | null; onClose: 
                 </div>
               )}
             </div>
-            <button type="button" onClick={onClose} className="icon-btn shrink-0" aria-label="Close project details" autoFocus>
+            <button type="button" onClick={onClose} className="icon-btn shrink-0" aria-label={t.projects.close} autoFocus>
               <X size={18} aria-hidden="true" />
             </button>
           </div>
@@ -104,7 +108,7 @@ function ProjectModal({ project, onClose }: { project: Project | null; onClose: 
                 <p key={d.slice(0, 30)}>{d}</p>
               ))}
             </div>
-            <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies">
+            <ul className="mt-6 flex flex-wrap gap-2" aria-label={t.common.technologies}>
               {project.tags.map((t) => (
                 <li key={t} className="tag">{t}</li>
               ))}
@@ -120,11 +124,12 @@ function ProjectModal({ project, onClose }: { project: Project | null; onClose: 
 }
 
 function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
+  const { t } = useLang()
   return (
     <article className="card group flex h-full flex-col p-6 transition-shadow duration-200 hover:shadow-lift">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-sm font-medium text-neutral-600 dark:text-neutral-400">
-          {project.period} · {project.categories.join(' / ')}
+          {project.period} · {project.categories.map((cat) => t.projects.filters[cat]).join(' / ')}
         </p>
         {project.badge && <ProjectBadge badge={project.badge} />}
       </div>
@@ -147,7 +152,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
           </li>
         ))}
       </ul>
-      <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies">
+      <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={t.common.technologies}>
         {project.tags.map((t) => (
           <li key={t} className="tag">{t}</li>
         ))}
@@ -156,8 +161,8 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
         <ProjectLinks project={project} compact />
         <button type="button" onClick={onOpen} className="btn-ghost text-accent-700 dark:text-accent-400" aria-haspopup="dialog">
           <Maximize2 size={14} aria-hidden="true" />
-          Details
-          <span className="sr-only"> about {project.title}</span>
+          {t.projects.details}
+          <span className="sr-only"> {t.projects.detailsAbout} {project.title}</span>
         </button>
       </div>
     </article>
@@ -165,8 +170,11 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
 }
 
 export function Projects() {
+  const { c, t } = useLang()
+  const projects = c.projects
   const [filter, setFilter] = useState<Filter>('All')
-  const [selected, setSelected] = useState<Project | null>(null)
+  const [selectedId, setSelectedId] = useState<string | null>(null)
+  const selected = projects.find((p) => p.id === selectedId) ?? null
   const visible = filter === 'All' ? projects : projects.filter((p) => p.categories.includes(filter))
 
   return (
@@ -174,13 +182,13 @@ export function Projects() {
       <div className="container-page">
         <SectionHeading
           id="projects"
-          eyebrow="Projects"
-          title="Selected work"
-          description="From production web apps to data platforms and AI agents. Open a card for the full story."
+          eyebrow={t.projects.eyebrow}
+          title={t.projects.title}
+          description={t.projects.description}
         />
 
         <Reveal>
-          <div role="group" aria-label="Filter projects by category" className="mb-8 flex flex-wrap gap-2">
+          <div role="group" aria-label={t.projects.filterGroup} className="mb-8 flex flex-wrap gap-2">
             {projectFilters.map((f) => (
               <button
                 key={f}
@@ -189,14 +197,14 @@ export function Projects() {
                 aria-pressed={filter === f}
                 className={filter === f ? 'chip-on' : 'chip-off'}
               >
-                {f}
+                {t.projects.filters[f]}
               </button>
             ))}
           </div>
         </Reveal>
 
         <p className="sr-only" aria-live="polite">
-          {visible.length} project{visible.length === 1 ? '' : 's'} shown
+          {t.projects.shown(visible.length)}
         </p>
 
         <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -209,7 +217,7 @@ export function Projects() {
                 exit={{ opacity: 0, transition: { duration: 0 } }}
                 transition={{ duration: 0.25 }}
               >
-                <ProjectCard project={p} onOpen={() => setSelected(p)} />
+                <ProjectCard project={p} onOpen={() => setSelectedId(p.id)} />
               </m.li>
             ))}
           </AnimatePresence>
@@ -217,13 +225,13 @@ export function Projects() {
 
         <Reveal className="mt-10 text-center">
           <ExternalLink href={profile.links.github} className="btn-ghost text-base text-accent-700 dark:text-accent-400">
-            See more on GitHub
+            {t.projects.seeMore}
             <ArrowUpRight size={18} aria-hidden="true" />
           </ExternalLink>
         </Reveal>
       </div>
 
-      <ProjectModal project={selected} onClose={() => setSelected(null)} />
+      <ProjectModal project={selected} onClose={() => setSelectedId(null)} />
     </section>
   )
 }

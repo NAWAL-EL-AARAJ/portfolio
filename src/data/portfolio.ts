@@ -286,24 +286,29 @@ export const projects: Project[] = [
 
 // ── Skills ─────────────────────────────────────────────────
 
-export const skills: Array<{ group: string; items: string[] }> = [
-  { group: 'Languages', items: ['Java', 'Python', 'JavaScript', 'TypeScript', 'SQL', 'C'] },
+export type SkillKey = 'languages' | 'backend' | 'frontend' | 'databases' | 'data-ai' | 'devops' | 'methods' | 'soft'
+
+export const skills: Array<{ key: SkillKey; group: string; items: string[] }> = [
+  { key: 'languages', group: 'Languages', items: ['Java', 'Python', 'JavaScript', 'TypeScript', 'SQL', 'C'] },
   {
+    key: 'backend',
     group: 'Backend',
     items: ['Spring Boot', 'Spring Security', 'FastAPI', 'Node.js', 'REST APIs', 'JWT', 'Swagger (OpenAPI)', 'JasperReports'],
   },
-  { group: 'Frontend', items: ['React', 'Next.js', 'Angular', 'Tailwind CSS', 'Chart.js'] },
-  { group: 'Databases', items: ['MySQL', 'MongoDB', 'Supabase', 'Firebase'] },
+  { key: 'frontend', group: 'Frontend', items: ['React', 'Next.js', 'Angular', 'Tailwind CSS', 'Chart.js'] },
+  { key: 'databases', group: 'Databases', items: ['MySQL', 'MongoDB', 'Supabase', 'Firebase'] },
   {
+    key: 'data-ai',
     group: 'Data & AI',
     items: ['Kafka', 'Spark', 'Delta Lake', 'MinIO', 'Superset', 'Pandas', 'Scikit-learn', 'Machine Learning', 'LLM', 'RAG'],
   },
   {
+    key: 'devops',
     group: 'DevOps & Cloud',
     items: ['Docker', 'Docker Compose', 'Git', 'GitHub', 'Oracle Cloud', 'AWS (Academy)', 'Vercel', 'Apache Airflow'],
   },
-  { group: 'Methodologies & Tools', items: ['Agile', 'Scrum', 'Jira', 'Trello'] },
-  { group: 'Soft skills', items: ['Teamwork', 'Communication', 'Critical thinking', 'Autonomy', 'Rigor'] },
+  { key: 'methods', group: 'Methodologies & Tools', items: ['Agile', 'Scrum', 'Jira', 'Trello'] },
+  { key: 'soft', group: 'Soft skills', items: ['Teamwork', 'Communication', 'Critical thinking', 'Autonomy', 'Rigor'] },
 ]
 
 // ── Certifications ─────────────────────────────────────────
@@ -355,3 +360,19 @@ export const navItems = [
   { id: 'resume', label: 'Resume' },
   { id: 'contact', label: 'Contact' },
 ]
+
+// ── Bundle (used by the language switcher) ────────────────
+
+export const content = {
+  profile,
+  about,
+  experience,
+  education,
+  projects,
+  skills,
+  certifications,
+  languages,
+  navItems,
+}
+
+export type Content = typeof content

@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { ArrowUpRight, Award, Cloud, Network } from 'lucide-react'
-import { badgeImages, certFilters, certifications, profile, type Certification } from '../data/portfolio'
+import { badgeImages, certFilters, profile, type Certification } from '../data/portfolio'
+import { useLang } from '../i18n'
 import { CredlyIcon } from './BrandIcons'
 import { ExternalLink } from './ExternalLink'
 import { SectionHeading } from './SectionHeading'
@@ -13,11 +14,10 @@ const issuerStyle: Record<Certification['issuerGroup'], { bg: string; fg: string
   Other: { bg: 'bg-neutral-100 dark:bg-neutral-800', fg: 'text-neutral-900 dark:text-white', ring: 'ring-neutral-300 dark:ring-neutral-600', icon: <Award size={22} />, short: 'CERT' },
 }
 
-const fmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
-function formatDate(iso: string) {
+function formatDate(iso: string, locale: string) {
   if (!iso) return null
   const [y, m, d] = iso.split('-').map(Number)
-  return fmt.format(new Date(y, m - 1, d))
+  return new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(y, m - 1, d))
 }
 
 function Badge({ cert }: { cert: Certification }) {
@@ -35,6 +35,8 @@ function Badge({ cert }: { cert: Certification }) {
 }
 
 export function Certifications() {
+  const { c: content, t } = useLang()
+  const certifications = content.certifications
   const [filter, setFilter] = useState<Filter>('All')
   const sorted = [...certifications].sort((a, b) => (b.date || '0').localeCompare(a.date || '0'))
   const visible = filter === 'All' ? sorted : sorted.filter((c) => c.issuerGroup === filter)
@@ -44,24 +46,24 @@ export function Certifications() {
       <div className="container-page">
         <SectionHeading
           id="certifications"
-          eyebrow="Certifications"
-          title="Verified credentials"
-          description="Badges from AWS Academy, Cisco Networking Academy and Coursera, newest first."
+          eyebrow={t.certs.eyebrow}
+          title={t.certs.title}
+          description={t.certs.description}
           action={
             <ExternalLink href={profile.links.credly} className="btn-secondary">
               <CredlyIcon size={16} />
-              View all on Credly
+              {t.certs.viewAll}
               <ArrowUpRight size={16} aria-hidden="true" />
             </ExternalLink>
           }
         />
 
-        <div role="group" aria-label="Filter certifications by issuer" className="mb-8 flex flex-wrap gap-2">
+        <div role="group" aria-label={t.certs.filterGroup} className="mb-8 flex flex-wrap gap-2">
           {certFilters.map((f) => {
             const count = f === 'All' ? certifications.length : certifications.filter((c) => c.issuerGroup === f).length
             return (
               <button key={f} type="button" onClick={() => setFilter(f)} aria-pressed={filter === f} className={filter === f ? 'chip-on' : 'chip-off'}>
-                {f} <span>({count})</span>
+                {t.certs.filters[f]} <span>({count})</span>
               </button>
             )
           })}
@@ -69,7 +71,7 @@ export function Certifications() {
 
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((c) => {
-            const date = formatDate(c.date)
+            const date = formatDate(c.date, t.certs.locale)
             return (
               <li key={c.slug} className="card flex items-center gap-4 p-4 sm:p-5">
                 <Badge cert={c} />
@@ -87,9 +89,9 @@ export function Certifications() {
                   <ExternalLink
                     href={c.verifyUrl || profile.links.credly}
                     className="mt-1.5 inline-flex items-center gap-1 text-sm font-medium text-accent-700 hover:underline dark:text-accent-400"
-                    aria-label={`Verify on Credly: ${c.name} (opens in a new tab)`}
+                    aria-label={t.certs.verifyAria(c.name)}
                   >
-                    Verify on Credly
+                    {t.certs.verify}
                     <ArrowUpRight size={14} aria-hidden="true" />
                   </ExternalLink>
                 </div>
