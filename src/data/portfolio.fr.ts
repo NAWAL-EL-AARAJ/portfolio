@@ -64,17 +64,20 @@ export const contentFr: Content = {
 
   education: [
     {
+      ...en.education[0],
       degree: 'Diplôme d’ingénieur en Génie Informatique — Big Data & Cloud Computing',
       school: 'ENSET Mohammedia, Université Hassan II de Casablanca',
       period: '2024 – 2027',
       note: 'Diplôme prévu en 2027',
     },
     {
+      ...en.education[1],
       degree: 'Classes préparatoires (CPGE), filière PSI',
       school: 'Groupe Scolaire La Résidence',
       period: '2022 – 2024',
     },
     {
+      ...en.education[2],
       degree: 'Baccalauréat Sciences Physiques-Chimie',
       school: 'Groupe Scolaire La Résidence',
       period: '2021 – 2022',

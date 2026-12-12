@@ -1,5 +1,6 @@
 import { Briefcase, GraduationCap } from 'lucide-react'
 import { useLang } from '../i18n'
+import { OrgLogo } from './OrgLogo'
 import { Reveal } from './Reveal'
 import { SectionHeading } from './SectionHeading'
 
@@ -22,13 +23,18 @@ export function Experience() {
               </span>
               <Reveal delay={i * 0.05}>
                 <article className="card p-6 sm:p-8">
-                  <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-                    <h3 className="text-xl font-bold">{job.company}</h3>
-                    <p className="text-sm font-medium text-neutral-600 dark:text-neutral-400">
-                      <time>{job.period}</time> · {job.location}
-                    </p>
+                  <div className="flex items-start gap-4">
+                    <OrgLogo src={job.logo} fallback={job.initials ?? job.company.slice(0, 3)} />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                        <h3 className="text-xl font-bold">{job.company}</h3>
+                        <p className="text-sm font-medium text-neutral-600 dark:text-neutral-400">
+                          <time>{job.period}</time> · {job.location}
+                        </p>
+                      </div>
+                      <p className="mt-1 font-medium text-accent-700 dark:text-accent-400">{job.role}</p>
+                    </div>
                   </div>
-                  <p className="mt-1 font-medium text-accent-700 dark:text-accent-400">{job.role}</p>
                   <ul className="mt-5 space-y-2.5">
                     {job.bullets.map((b) => (
                       <li key={b.slice(0, 30)} className="flex gap-3 leading-relaxed">
@@ -60,7 +66,8 @@ export function Experience() {
               <li key={e.degree}>
                 <Reveal delay={i * 0.05} className="h-full">
                   <div className="card h-full p-5 sm:p-6">
-                    <p className="text-sm font-semibold text-accent-700 dark:text-accent-400">
+                    <OrgLogo src={e.logo} fallback={e.school.slice(0, 3)} size="md" />
+                    <p className="mt-4 text-sm font-semibold text-accent-700 dark:text-accent-400">
                       {e.period}
                       {e.note && <span className="font-normal text-neutral-500 dark:text-neutral-400"> · {e.note}</span>}
                     </p>

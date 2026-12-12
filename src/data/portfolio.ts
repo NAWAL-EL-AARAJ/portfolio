@@ -30,6 +30,10 @@ export interface Project {
 
 export interface Experience {
   company: string
+  /** Square logo in public/logos/. Without one, initials are shown. */
+  logo?: string
+  /** Short text for the fallback badge (e.g. 'OCP'). */
+  initials?: string
   location: string
   period: string
   role: string
@@ -40,6 +44,7 @@ export interface Experience {
 export interface Education {
   degree: string
   school: string
+  logo?: string
   period: string
   note?: string
 }
@@ -105,6 +110,7 @@ export const about = {
 export const experience: Experience[] = [
   {
     company: 'OCP Group',
+    initials: 'OCP', // TODO: add public/logos/ocp.webp and set logo: '/logos/ocp.webp'
     location: 'Benguerir, Morocco',
     period: 'Jul 2026 – Sep 2026',
     role: 'Data Science & Software Development Intern — AI Predictive Maintenance',
@@ -117,6 +123,7 @@ export const experience: Experience[] = [
   },
   {
     company: 'Paylogic',
+    logo: '/logos/paylogic.webp',
     location: 'Casablanca, Morocco',
     period: 'Jun 2025 – Jul 2025',
     role: 'Software Development Intern — BI Reporting (PayWay)',
@@ -134,17 +141,20 @@ export const education: Education[] = [
   {
     degree: 'Engineering Degree in Computer Engineering — Big Data & Cloud Computing',
     school: 'ENSET Mohammedia, Hassan II University of Casablanca',
+    logo: '/logos/enset.webp',
     period: '2024 – 2027',
     note: 'Expected 2027',
   },
   {
     degree: 'Preparatory Classes (CPGE), PSI track',
     school: 'Groupe Scolaire La Résidence',
+    logo: '/logos/la-residence.webp',
     period: '2022 – 2024',
   },
   {
     degree: 'Baccalaureate, Physics-Chemistry',
     school: 'Groupe Scolaire La Résidence',
+    logo: '/logos/la-residence.webp',
     period: '2021 – 2022',
   },
 ]

@@ -33,6 +33,7 @@ Common edits:
 | Use real badge images | put files in `public/badges/` and map them in `badgeImages`, e.g. `'ccna-itn': '/badges/ccna-itn.png'` |
 | Link a certification to its own Credly page | set `verifyUrl` on it (defaults to the Credly profile) |
 | Update a CV | replace `public/cv/Nawal_El-aaraj_CV_PFE_2027_EN.pdf` or `..._FR.pdf` (keep the names, or update the `cvs` list) |
+| Company / school logos | square images (128×128 recommended) in `public/logos/`, then set `logo: '/logos/name.webp'` on the experience or education entry. Without a logo, `initials` are shown |
 | Change the photo | replace `public/images/nawal.webp` (640×640) and `public/images/nawal.jpeg` (fallback) |
 
 Other files:
