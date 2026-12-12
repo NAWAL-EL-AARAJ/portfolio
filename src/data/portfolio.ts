@@ -57,6 +57,15 @@ export interface Certification {
   verifyUrl?: string
 }
 
+// ── CVs (first one is the default) ────────────────────────
+
+export const cvs = [
+  { lang: 'en', short: 'EN', label: 'English', url: '/cv/Nawal_El-aaraj_CV_PFE_2027_EN.pdf', fileName: 'Nawal_El-aaraj_CV_PFE_2027_EN.pdf' },
+  { lang: 'fr', short: 'FR', label: 'Français', url: '/cv/Nawal_El-aaraj_CV_PFE_2027_FR.pdf', fileName: 'Nawal_El-aaraj_CV_PFE_2027_FR.pdf' },
+] as const
+
+export type Cv = (typeof cvs)[number]
+
 // ── Profile ────────────────────────────────────────────────
 
 export const profile = {
@@ -70,8 +79,6 @@ export const profile = {
   photo: '/images/nawal.webp',
   photoFallback: '/images/nawal.jpeg',
   photoAlt: 'Portrait of Nawal El-aaraj',
-  cvUrl: '/cv/Nawal_El-aaraj_CV_PFE_2027.pdf',
-  cvFileName: 'Nawal_El-aaraj_CV_PFE_2027.pdf',
   email: 'nawalelaaraje@gmail.com',
   links: {
     github: 'https://github.com/NAWAL-EL-AARAJ',

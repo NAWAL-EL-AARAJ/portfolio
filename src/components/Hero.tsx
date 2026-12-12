@@ -1,5 +1,7 @@
 import { ArrowRight, Download, Mail, MapPin } from 'lucide-react'
-import { profile } from '../data/portfolio'
+import { useState } from 'react'
+import { cvs, profile } from '../data/portfolio'
+import { CvLanguageSwitch } from './CvLanguageSwitch'
 import { CredlyIcon, GithubIcon, LinkedinIcon } from './BrandIcons'
 import { ExternalLink } from './ExternalLink'
 
@@ -28,6 +30,7 @@ export function SocialLinks({ size = 18 }: { size?: number }) {
 }
 
 export function Hero() {
+  const [cv, setCv] = useState<(typeof cvs)[number]>(cvs[0])
   return (
     <section id="top" aria-label="Introduction" className="relative overflow-hidden">
       {/* very soft accent wash */}
@@ -57,10 +60,14 @@ export function Hero() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href={profile.cvUrl} download={profile.cvFileName} className="btn-primary">
-              <Download size={16} aria-hidden="true" />
-              Download CV
-            </a>
+            <div className="flex items-center gap-2">
+              <a href={cv.url} download={cv.fileName} className="btn-primary">
+                <Download size={16} aria-hidden="true" />
+                Download CV
+                <span className="sr-only"> ({cv.label})</span>
+              </a>
+              <CvLanguageSwitch value={cv} onChange={setCv} />
+            </div>
             <a href="#projects" className="btn-secondary">
               View Projects
               <ArrowRight size={16} aria-hidden="true" />

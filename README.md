@@ -27,14 +27,14 @@ Common edits:
 | Add a certification | add an object to `certifications` (ISO date `YYYY-MM-DD`; they are sorted newest first automatically) |
 | Use real badge images | put files in `public/badges/` and map them in `badgeImages`, e.g. `'ccna-itn': '/badges/ccna-itn.png'` |
 | Link a certification to its own Credly page | set `verifyUrl` on it (defaults to the Credly profile) |
-| Update the CV | replace `public/cv/Nawal_El-aaraj_CV_PFE_2027.pdf` (keep the name, or update `cvUrl` / `cvFileName`) |
+| Update a CV | replace `public/cv/Nawal_El-aaraj_CV_PFE_2027_EN.pdf` or `..._FR.pdf` (keep the names, or update the `cvs` list) |
 | Change the photo | replace `public/images/nawal.webp` (640×640) and `public/images/nawal.jpeg` (fallback) |
 
 Other files:
 
 - `public/images/og-image.jpg`: social preview image (1200×630) shown when the link is shared on LinkedIn, WhatsApp, etc.
 - `public/favicon.svg`: "NE" favicon.
-- `src/index.css`: colors (the `--color-accent-*` teal scale), fonts and shared styles.
+- `src/index.css`: colors (the `--color-accent-*` black & white scale), fonts and shared styles.
 - `index.html`: page title, meta description and Open Graph tags.
 
 ## Contact form

@@ -1,10 +1,14 @@
+import { useState } from 'react'
 import { Download, ExternalLink as ExternalIcon, FileText } from 'lucide-react'
-import { profile } from '../data/portfolio'
+import { cvs, type Cv } from '../data/portfolio'
+import { CvLanguageSwitch } from './CvLanguageSwitch'
 import { ExternalLink } from './ExternalLink'
 import { Reveal } from './Reveal'
 import { SectionHeading } from './SectionHeading'
 
 export function Resume() {
+  const [cv, setCv] = useState<Cv>(cvs[0])
+
   return (
     <section id="resume" aria-labelledby="resume-title" className="section bg-neutral-50/70 dark:bg-neutral-900/40">
       <div className="container-page">
@@ -12,49 +16,64 @@ export function Resume() {
           id="resume"
           eyebrow="Resume"
           title="Resume"
-          description="Want the full picture? Preview or download my CV."
-          action={
-            <div className="flex flex-wrap gap-3">
-              <a href={profile.cvUrl} download={profile.cvFileName} className="btn-primary">
-                <Download size={16} aria-hidden="true" />
-                Download CV (PDF)
-              </a>
-              <ExternalLink href={profile.cvUrl} className="btn-secondary">
-                <ExternalIcon size={16} aria-hidden="true" />
-                Open in new tab
-              </ExternalLink>
-            </div>
-          }
+          description="Want the full picture? Preview or download my CV, available in English and French."
         />
 
         <Reveal>
-          {/* Desktop / tablet: inline preview */}
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <CvLanguageSwitch value={cv} onChange={setCv} variant="long" />
+            <div className="flex flex-wrap gap-3">
+              <a href={cv.url} download={cv.fileName} className="btn-primary">
+                <Download size={16} aria-hidden="true" />
+                Download CV (PDF)
+                <span className="sr-only"> — {cv.label}</span>
+              </a>
+              <ExternalLink href={cv.url} className="btn-secondary">
+                <ExternalIcon size={16} aria-hidden="true" />
+                Open in new tab
+                <span className="sr-only"> — {cv.label}</span>
+              </ExternalLink>
+            </div>
+          </div>
+
+          {/* Desktop / tablet: inline preview. `key` forces the viewer to reload when the language changes. */}
           <div className="card hidden overflow-hidden md:block">
-            <object data={`${profile.cvUrl}#view=FitH`} type="application/pdf" aria-label="CV preview" className="h-[85vh] max-h-[1100px] w-full">
+            <object
+              key={cv.lang}
+              data={`${cv.url}#view=FitH`}
+              type="application/pdf"
+              aria-label={`CV preview (${cv.label})`}
+              className="h-[85vh] max-h-[1100px] w-full"
+            >
               <div className="flex flex-col items-center gap-4 p-12 text-center">
                 <FileText size={40} aria-hidden="true" className="text-neutral-400" />
                 <p>Your browser cannot display the PDF inline.</p>
-                <ExternalLink href={profile.cvUrl} className="btn-primary">
+                <ExternalLink href={cv.url} className="btn-primary">
                   Open the CV
                 </ExternalLink>
               </div>
             </object>
           </div>
 
-          {/* Mobile: PDF embeds are unreliable, show a link card instead */}
-          <ExternalLink
-            href={profile.cvUrl}
-            className="card flex items-center gap-4 p-5 transition-shadow hover:shadow-lift md:hidden"
-            aria-label="Open the CV PDF in a new tab"
-          >
-            <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent-50 text-accent-700 dark:bg-accent-950/60 dark:text-accent-400">
-              <FileText size={24} />
-            </span>
-            <span className="min-w-0">
-              <span className="block font-semibold text-neutral-900 dark:text-white">{profile.cvFileName}</span>
-              <span className="block text-sm text-neutral-600 dark:text-neutral-400">Tap to view the PDF</span>
-            </span>
-          </ExternalLink>
+          {/* Mobile: PDF embeds are unreliable, show link cards instead */}
+          <div className="grid gap-3 md:hidden">
+            {cvs.map((c) => (
+              <ExternalLink
+                key={c.lang}
+                href={c.url}
+                className="card flex items-center gap-4 p-5 transition-shadow hover:shadow-lift"
+                aria-label={`Open the ${c.label} CV (PDF) in a new tab`}
+              >
+                <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-neutral-100 font-bold text-neutral-900 dark:bg-neutral-800 dark:text-white">
+                  {c.short}
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-semibold text-neutral-900 dark:text-white">CV — {c.label}</span>
+                  <span className="block text-sm text-neutral-600 dark:text-neutral-400">Tap to view the PDF</span>
+                </span>
+              </ExternalLink>
+            ))}
+          </div>
         </Reveal>
       </div>
     </section>
